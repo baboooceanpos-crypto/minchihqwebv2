@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Hotel, Building2, UtensilsCrossed, Palmtree, Network, LineChart, ShieldCheck, Users, Sparkles, RadioTower } from 'lucide-react';
+import { ArrowRight, Check, FileUp, Hotel, Building2, UtensilsCrossed, Palmtree, Network, LineChart, ShieldCheck, Users, Sparkles, RadioTower, MessageCircle, Wallet, TrendingUp } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
-import { HeroBusinessScene, PartnershipScene } from '../components/SceneIllustrations';
+import { PartnershipScene } from '../components/SceneIllustrations';
 import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 const pillars = [
@@ -134,44 +134,70 @@ export default function Home() {
       />
 
       {/* ===== Hero ===== */}
-      <section className="relative pt-32 lg:pt-44 pb-20 lg:pb-28 overflow-hidden">
-        <div className="absolute inset-0 grid-bg opacity-50" aria-hidden />
-        <div className="absolute -top-40 -right-40 h-[600px] w-[600px] rounded-full opacity-[0.05] blur-3xl gradient-brand animate-gradient-shift" aria-hidden />
-        <div className="absolute top-1/2 -left-32 h-72 w-72 rounded-full bg-navy-50 opacity-60 blur-3xl" aria-hidden />
+      <section className="relative overflow-hidden pb-20 pt-32 lg:pb-28 lg:pt-44">
+        <div className="absolute inset-0 grid-bg opacity-40" aria-hidden />
+        <div className="absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full bg-brand-orange opacity-[0.05] blur-3xl" aria-hidden />
+        <div className="absolute bottom-0 -left-40 h-96 w-96 rounded-full bg-navy-50 opacity-70 blur-3xl" aria-hidden />
 
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div className="max-w-3xl">
+          <div className="grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-8">
+            <div className="max-w-2xl">
               <Reveal>
-                <span className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy-500 backdrop-blur">
+                <span className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-navy-500 backdrop-blur">
                   <span className="h-1.5 w-1.5 rounded-full gradient-brand animate-pulse-soft" />
-                  The Minchi Ecosystem
+                  MinchiHQ — Your business headquarters
                 </span>
               </Reveal>
               <Reveal delay={1}>
-                <h1 className="mt-7 font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[0.98] tracking-tightest text-navy-800">
-                  Your business deserves a <span className="gradient-brand-text">better way to operate.</span>
+                <h1 className="mt-7 max-w-xl font-display text-5xl font-bold leading-[0.98] tracking-tightest text-navy-800 sm:text-6xl lg:text-7xl">
+                  Your Business.<br />
+                  <span className="gradient-brand-text">One Headquarters.</span>
                 </h1>
               </Reveal>
               <Reveal delay={2}>
-                <p className="mt-6 text-xl lg:text-2xl font-light text-navy-500 max-w-xl leading-relaxed">
-                  A connected business ecosystem bringing together management, people, technology and professional expertise to help ambitious businesses move forward.
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-500 lg:text-xl">
+                  Bring all your business information together. Stay connected to your business, understand its performance and get meaningful outcomes with MinchiHQ.
                 </p>
               </Reveal>
+
               <Reveal delay={3}>
-                <div className="mt-9 flex flex-col sm:flex-row gap-4">
+                <div className="mt-8">
+                  <p className="font-display text-lg font-semibold tracking-tight text-navy-800">Upload. Check. Explore. Ask.</p>
+                  <div className="mt-5 grid max-w-xl gap-x-5 gap-y-4 sm:grid-cols-2">
+                    {[
+                      { icon: FileUp, title: 'Upload Documents', body: 'Share invoices, receipts, statements and other business documents.' },
+                      { icon: Wallet, title: 'Check Accounts', body: 'Stay informed about your business accounts and financial position.' },
+                      { icon: TrendingUp, title: 'Explore Insights', body: 'Understand business performance, trends and opportunities.' },
+                      { icon: MessageCircle, title: 'Ask Minchi', body: 'Ask questions and get meaningful answers about your business.' },
+                    ].map((action) => (
+                      <div key={action.title} className="flex items-start gap-3">
+                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+                          <action.icon className="h-4 w-4" />
+                        </span>
+                        <div>
+                          <h2 className="text-sm font-semibold text-navy-800">{action.title}</h2>
+                          <p className="mt-1 text-xs leading-relaxed text-navy-500">{action.body}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={3}>
+                <div className="mt-9 flex flex-col gap-4 sm:flex-row">
                   <Link
                     to="/contact"
-                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-navy-800 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-navy-700 hover:gap-3"
+                    className="group inline-flex items-center justify-center gap-2 rounded-full gradient-brand px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:shadow-[0_16px_40px_-12px_rgba(255,92,26,0.45)]"
                   >
-                    Partner with Minchi
+                    Get Started
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </Link>
                   <Link
-                    to="/serve"
-                    className="group inline-flex items-center justify-center gap-2 rounded-full border border-navy-100 bg-white/70 px-7 py-4 text-sm font-semibold text-navy-800 backdrop-blur transition-all duration-300 hover:bg-white hover:border-navy-200 hover:gap-3"
+                    to="/how-it-works"
+                    className="group inline-flex items-center justify-center gap-2 rounded-full border border-navy-200 bg-white/80 px-7 py-4 text-sm font-semibold text-navy-800 backdrop-blur transition-all duration-300 hover:gap-3 hover:border-navy-300 hover:bg-white"
                   >
-                    Explore Our Ecosystem
+                    Explore MinchiHQ
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </Link>
                 </div>
@@ -179,9 +205,32 @@ export default function Home() {
             </div>
 
             <Reveal delay={2}>
-              <div className="relative mt-10 lg:mt-0">
-                <div className="absolute inset-0 grid-bg opacity-40 rounded-full" aria-hidden />
-                <HeroBusinessScene className="relative w-full" />
+              <div className="relative mx-auto mt-4 h-[460px] w-full max-w-[560px] sm:h-[560px] lg:mt-0 lg:h-[620px] lg:max-w-none" aria-label="MinchiHQ works across tablet and mobile">
+                <div className="absolute right-0 top-6 w-[90%] sm:top-8 lg:w-[94%]">
+                  <img
+                    src="/Minchi_Business_Dashboard_Overview.png"
+                    alt="MinchiHQ business dashboard on a tablet"
+                    width="1600"
+                    height="1200"
+                    loading="eager"
+                    decoding="async"
+                    className="h-auto w-full object-contain drop-shadow-[0_24px_32px_rgba(21,22,42,0.16)]"
+                  />
+                </div>
+                <div className="absolute bottom-0 left-1/2 z-10 w-[58%] -translate-x-1/2 sm:left-auto sm:right-[4%] sm:w-[38%] sm:translate-x-0 lg:right-[4%] lg:w-[37%]">
+                  <img
+                    src="/Kasun’s_Business_Performance_Dashboard.png"
+                    alt="MinchiHQ business dashboard on a mobile phone"
+                    width="768"
+                    height="1536"
+                    loading="eager"
+                    decoding="async"
+                    className="h-auto w-full object-contain drop-shadow-[0_28px_32px_rgba(21,22,42,0.22)]"
+                  />
+                </div>
+                <span className="absolute bottom-2 left-1/2 hidden -translate-x-1/2 rounded-full border border-navy-100 bg-white/85 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-navy-400 shadow-sm backdrop-blur sm:block lg:bottom-1/2 lg:left-auto lg:right-0 lg:translate-x-0 lg:translate-y-1/2">
+                  Your business, at a glance
+                </span>
               </div>
             </Reveal>
           </div>
