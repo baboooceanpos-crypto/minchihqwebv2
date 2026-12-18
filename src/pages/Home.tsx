@@ -205,8 +205,8 @@ export default function Home() {
             </div>
 
             <Reveal delay={2}>
-              <div className="relative mx-auto mt-4 h-[460px] w-full max-w-[560px] sm:h-[560px] lg:mt-0 lg:h-[620px] lg:max-w-none" aria-label="MinchiHQ works across tablet and mobile">
-                <div className="absolute right-0 top-6 w-[90%] sm:top-8 lg:w-[94%]">
+              <div className="relative mx-auto mt-4 flex w-full max-w-[560px] flex-col items-center lg:mt-0 lg:h-[620px] lg:max-w-none sm:block sm:h-[560px]" aria-label="MinchiHQ works across tablet and mobile">
+                <div className="relative order-2 mt-6 w-[92%] sm:absolute sm:right-0 sm:top-8 sm:mt-0 sm:w-[90%] lg:w-[94%]">
                   <img
                     src="/Minchi_Business_Dashboard_Overview.png"
                     alt="MinchiHQ business dashboard on a tablet"
@@ -217,7 +217,7 @@ export default function Home() {
                     className="h-auto w-full object-contain drop-shadow-[0_24px_32px_rgba(21,22,42,0.16)]"
                   />
                 </div>
-                <div className="absolute bottom-0 left-1/2 z-10 w-[58%] -translate-x-1/2 sm:left-auto sm:right-[4%] sm:w-[38%] sm:translate-x-0 lg:right-[4%] lg:w-[37%]">
+                <div className="relative order-1 z-10 w-[58%] sm:absolute sm:bottom-0 sm:left-auto sm:right-[4%] sm:w-[38%] sm:translate-x-0 lg:right-[4%] lg:w-[37%]">
                   <img
                     src="/Kasun’s_Business_Performance_Dashboard.png"
                     alt="MinchiHQ business dashboard on a mobile phone"
