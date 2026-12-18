@@ -21,9 +21,9 @@ const items = [
     dark: false,
   },
   {
-    to: '/iot',
-    name: 'Minchi IoT',
-    desc: 'Connected sensors and smart systems — cut waste, save energy, delight guests.',
+    to: '/api',
+    name: 'Minchi APIs',
+    desc: 'Connect business systems and bring information into one headquarters.',
     dark: false,
   },
   {

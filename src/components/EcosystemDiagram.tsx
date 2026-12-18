@@ -19,10 +19,15 @@ const rows = [
     note: 'Intelligent analysis on your data',
     dot: 'border-2 border-brand-yellow bg-white',
   },
+  {
+    name: 'Minchi APIs',
+    note: 'Business systems connect to MinchiHQ',
+    dot: 'border-2 border-brand-orange bg-white',
+  },
 ];
 
 /**
- * The Minchi Ecosystem: one platform, four products.
+ * The Minchi Ecosystem: one platform, five capabilities.
  * A single quiet column — hub on top, each product joined
  * by a rail with one travelling dot.
  */

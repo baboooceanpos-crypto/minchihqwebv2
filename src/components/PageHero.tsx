@@ -8,10 +8,11 @@ interface PageHeroProps {
   title: ReactNode;
   subtitle: string;
   cta?: { label: string; to: string };
+  secondaryCta?: { label: string; to: string };
   children?: ReactNode;
 }
 
-export default function PageHero({ eyebrow, title, subtitle, cta, children }: PageHeroProps) {
+export default function PageHero({ eyebrow, title, subtitle, cta, secondaryCta, children }: PageHeroProps) {
   return (
     <section className="relative pt-32 lg:pt-44 pb-16 lg:pb-24 overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-60" aria-hidden />
@@ -35,13 +36,24 @@ export default function PageHero({ eyebrow, title, subtitle, cta, children }: Pa
             </Reveal>
             {cta && (
               <Reveal delay={3}>
-                <Link
-                  to={cta.to}
-                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-navy-800 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-navy-700 hover:gap-3"
-                >
-                  {cta.label}
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                </Link>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    to={cta.to}
+                    className="group inline-flex items-center gap-2 rounded-full bg-navy-800 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-navy-700 hover:gap-3"
+                  >
+                    {cta.label}
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </Link>
+                  {secondaryCta && (
+                    <Link
+                      to={secondaryCta.to}
+                      className="group inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/80 px-6 py-3.5 text-sm font-semibold text-navy-800 transition-all duration-300 hover:border-navy-300 hover:bg-white hover:gap-3"
+                    >
+                      {secondaryCta.label}
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                    </Link>
+                  )}
+                </div>
               </Reveal>
             )}
           </div>

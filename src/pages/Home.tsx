@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, FileUp, Hotel, Building2, UtensilsCrossed, Palmtree, Network, LineChart, ShieldCheck, Users, Sparkles, RadioTower, MessageCircle, Wallet, TrendingUp } from 'lucide-react';
+import { ArrowRight, Check, FileUp, Hotel, Building2, UtensilsCrossed, Palmtree, Network, LineChart, ShieldCheck, Users, Sparkles, MessageCircle, Wallet, TrendingUp } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
@@ -36,10 +36,10 @@ const pillars = [
     dark: false,
   },
   {
-    to: '/iot',
-    badge: 'Minchi IoT',
-    title: 'Your physical business, connected.',
-    body: 'Connected sensors and smart appliances watch cold rooms, energy and guest comfort around the clock — cutting waste and lifting service, automatically.',
+    to: '/api',
+    badge: 'Minchi APIs',
+    title: 'Your systems, connected.',
+    body: 'Connect the systems your business already uses so information can flow into MinchiHQ and support better outcomes.'
     dark: true,
   },
 ];
@@ -67,12 +67,12 @@ const reasons = [
   {
     icon: Sparkles,
     title: 'One connected ecosystem',
-    body: 'Management, apps, intelligence, professionals and sensors work from the same truth — no more disconnected tools and scattered spreadsheets.',
+    body: 'Management, apps, intelligence, professionals and connected systems work from the same truth — no more disconnected tools and scattered spreadsheets.'
   },
   {
-    icon: RadioTower,
-    title: 'Eyes on the physical business',
-    body: 'Connected sensors watch cold rooms, energy and equipment around the clock — so a problem is caught before it becomes a loss.',
+    icon: Network,
+    title: 'Connected business systems',
+    body: 'Minchi APIs bring information from the systems you already use into one headquarters, ready to be organised and understood.'
   },
 ];
 
@@ -120,14 +120,14 @@ export default function Home() {
     <>
       <Seo
         title="Minchi | Business Management & Technology Ecosystem"
-        description="A connected business management and technology ecosystem bringing together management, people, apps, AI and professional expertise — for hotels, resorts, restaurants, business groups and investors in Sri Lanka."
+        description="A connected business management and technology ecosystem bringing together management, people, apps, AI, APIs and professional expertise — for hotels, resorts, restaurants, business groups and investors in Sri Lanka."
         path="/"
         structuredData={[
           ...baseSchemas(),
           webPageSchema(
             'Minchi | Business Management & Technology Ecosystem',
             '/',
-            'A connected business management and technology ecosystem bringing together management, people, apps, AI and professional expertise for ambitious businesses in Sri Lanka.'
+            'A connected business management and technology ecosystem bringing together management, people, apps, AI, APIs and professional expertise for ambitious businesses in Sri Lanka.'
           ),
           breadcrumbSchema([{ name: 'Home', path: '/' }]),
         ]}
@@ -362,7 +362,7 @@ export default function Home() {
               { step: '02', title: 'Minchi manages', body: 'The Minchi Business team organises the information behind the scenes — verified, structured and reported.' },
               { step: '03', title: 'Professionals advise', body: 'Independent specialists work from the same organised records through Minchi Pro.' },
               { step: '04', title: 'AI answers', body: 'Minchi AI turns the organised data into plain-language insight for every decision.' },
-              { step: '05', title: 'Sensors watch', body: 'Minchi IoT keeps an eye on the physical business — temperatures, energy and equipment — around the clock.' },
+              { step: '05', title: 'Systems connect', body: 'Minchi APIs bring relevant information from external systems into the business headquarters.' }
             ].map((s, i) => (
               <Reveal key={s.step} delay={((i % 5) + 1) as 1 | 2 | 3 | 4 | 5}>
                 <div className="h-full bg-navy-800 px-6 py-8">
